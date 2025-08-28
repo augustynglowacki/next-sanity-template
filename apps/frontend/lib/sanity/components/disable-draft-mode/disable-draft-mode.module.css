@@ -1,0 +1,20 @@
+.banner {
+  @apply fixed left-6 top-6 z-[9999] rounded-2xl bg-primary-light/80 p-4;
+  @apply shadow-[0_2px_4px_0_rgba(35,51,80,0.04),0_8px_10px_0_rgba(35,51,80,0.04)];
+}
+
+.container {
+  @apply flex flex-col gap-2 text-white;
+}
+
+.header {
+  @apply flex items-center gap-2;
+}
+
+.title {
+  @apply text-[16px] font-medium leading-[24px];
+}
+
+.description {
+  @apply !my-0 text-[14px] leading-[20px];
+}

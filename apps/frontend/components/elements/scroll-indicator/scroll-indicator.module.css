@@ -1,0 +1,21 @@
+.scrollIndicator {
+  @apply fixed bottom-8 left-1/2 z-10 hidden -translate-x-1/2 transform lg:block;
+  @apply transition-all duration-300 ease-in-out;
+  @apply translate-y-0 opacity-100;
+}
+
+.scrollIndicator.exiting {
+  @apply translate-y-4 opacity-0;
+}
+
+.scrollIndicatorInner {
+  @apply flex flex-col items-center space-y-2;
+}
+
+.scrollText {
+  @apply text-sm font-medium text-gray-500;
+}
+
+.scrollArrow {
+  @apply h-6 w-6 animate-bounce text-gray-400;
+}

@@ -1,0 +1,133 @@
+.section {
+  @apply relative bg-white;
+  @apply my-16 md:my-24;
+  @apply scroll-mt-24 md:scroll-mt-36;
+}
+
+.container {
+  @apply mx-auto max-w-[1440px] overflow-x-hidden px-6 2xl:px-[90px];
+}
+
+.content {
+  @apply flex flex-col items-center justify-center space-y-4 text-center;
+}
+
+.title {
+  @apply max-w-[600px];
+}
+
+.description {
+  @apply !mt-2 max-w-[600px] lg:!mt-6;
+}
+
+.days {
+  @apply relative;
+  @apply min-h-[200px];
+}
+
+.day {
+  @apply space-y-6;
+  @apply transition-all duration-300 ease-in-out;
+  @apply absolute w-full;
+  @apply opacity-0;
+  @apply pointer-events-none;
+  @apply top-0;
+}
+
+.dayInactive {
+  @apply hidden;
+}
+
+.dayActive {
+  @apply relative;
+  @apply opacity-100;
+  @apply pointer-events-auto;
+}
+
+.dayHeader {
+  @apply flex flex-col items-center space-y-2;
+}
+
+.dayTitle {
+  @apply text-2xl font-semibold;
+}
+
+.dayDate {
+  @apply text-gray-600;
+}
+
+.sessions {
+  @apply space-y-8;
+}
+
+.session {
+  @apply rounded-lg border p-6 shadow-sm;
+}
+
+.sessionTitle {
+  @apply mb-4;
+}
+
+.subsession {
+  @apply border-b border-gray-200 py-4 last:border-b-0 last:pb-0 md:py-6;
+}
+
+.subsessionHeader {
+  @apply mb-1 flex items-center gap-3;
+}
+
+.subsessionTime {
+  @apply min-w-[56px] text-sm font-semibold text-secondary-darkest md:text-base;
+}
+
+.subsessionTitle {
+  @apply text-base font-semibold text-gray-900 md:text-lg;
+}
+
+.sessionContent {
+  @apply space-y-2 md:space-y-3;
+}
+
+.sessionDescription {
+  @apply text-sm text-gray-600 md:text-base;
+}
+
+.speakers {
+  @apply mt-4 flex flex-wrap gap-3;
+}
+
+.speakerCard {
+  @apply flex w-full flex-row items-center gap-6 overflow-hidden rounded-xl border border-gray-200 bg-white p-2 md:w-auto;
+  @apply transition-all duration-200;
+  @apply lg:hover:border-primary lg:hover:shadow-md;
+  @apply cursor-pointer;
+  @apply w-full max-w-[261px] text-balance;
+}
+
+.speakerImageWrapper {
+  @apply relative ml-auto h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl bg-gray-100;
+}
+
+.speakerImage {
+  @apply h-full w-full rounded-xl object-cover;
+}
+
+.speakerContent {
+  @apply flex flex-col justify-center text-left;
+}
+
+.speakerRole {
+  @apply mt-1;
+}
+
+.tabs {
+  @apply mb-8 mt-6 flex justify-center gap-2;
+}
+
+.tab {
+  @apply cursor-pointer rounded-full bg-gray-100 px-4 py-2 font-medium text-gray-700 transition-colors duration-200;
+}
+
+.tabActive {
+  @apply bg-primary text-white shadow;
+}

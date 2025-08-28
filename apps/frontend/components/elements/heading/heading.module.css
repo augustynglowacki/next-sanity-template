@@ -1,0 +1,103 @@
+/* Base styles */
+.heading {
+  @apply font-sans font-semibold leading-[1.2] text-primary-dark;
+}
+
+/* Layout variants */
+.heading[data-centered='true'] {
+  @apply text-center;
+}
+
+/* Size variants - ordered from largest to smallest */
+.heading[data-size='3xl'] {
+  @apply text-[1.55rem] leading-[1.2] lg:text-[5rem];
+}
+
+.heading[data-size='xxl'] {
+  @apply text-[1.8rem] md:text-[3.25rem];
+}
+
+.heading[data-size='xl'] {
+  @apply text-[1.65rem] md:text-[2.5rem];
+}
+
+.heading[data-size='l'] {
+  @apply text-[1.5rem] md:text-[2rem];
+}
+
+.heading[data-size='m'] {
+  @apply text-[1.4rem] md:text-[1.75rem];
+}
+
+.heading[data-size='s'] {
+  @apply text-[1.25rem] md:text-[1.5rem];
+}
+
+.heading[data-size='xs'] {
+  @apply text-[1.15rem] md:text-[1.25rem];
+}
+
+.heading[data-size='xxs'] {
+  @apply text-[1rem] md:text-[1rem];
+}
+
+/* Color variants */
+.heading[data-color='gray-600'] {
+  @apply text-gray-600;
+}
+
+.heading[data-color='gray-700'] {
+  @apply text-gray-700;
+}
+
+.heading[data-color='gray-800'] {
+  @apply text-gray-800;
+}
+
+.heading[data-color='primary'] {
+  @apply text-primary;
+}
+
+.heading[data-color='primary-dark'] {
+  @apply text-primary-dark;
+}
+
+.heading[data-color='primary-light'] {
+  @apply text-primary-light;
+}
+
+.heading[data-color='white'] {
+  @apply text-white;
+}
+
+.heading[data-color='secondary'] {
+  @apply text-secondary;
+}
+
+.heading[data-color='secondary-dark'] {
+  @apply text-secondary-dark;
+}
+
+.heading[data-color='secondary-darker'] {
+  @apply text-secondary-darker;
+}
+
+.heading[data-color='secondary-darkest'] {
+  @apply text-secondary-darkest;
+}
+
+.heading[data-color='primary-accent'] {
+  @apply text-primary-accent;
+}
+
+.heading[data-color='highlight'] {
+  @apply text-highlight;
+}
+
+.heading[data-color='highlight-light'] {
+  @apply text-highlight-light;
+}
+
+.heading[data-color='highlight-dark'] {
+  @apply text-highlight-dark;
+}

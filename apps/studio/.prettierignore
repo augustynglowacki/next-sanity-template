@@ -1,0 +1,23 @@
+# Build directories
+.next/
+dist/
+build/
+out/
+
+# Dependencies
+node_modules/
+
+# Cache
+.cache/
+.eslintcache
+
+# Type files
+*.d.ts
+**/*.types.ts
+**/*.type.ts
+
+# Misc
+.DS_Store
+*.pem
+coverage/ 
+

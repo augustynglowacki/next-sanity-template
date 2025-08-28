@@ -1,0 +1,19 @@
+name: Sanity Backup
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Run weekly on Sunday at midnight UTC
+  workflow_dispatch:      # Allow manual trigger
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      BACKUP_URL: ${{ secrets.BACKUP_URL }}
+      BACKUP_WEBHOOK_SECRET: ${{ secrets.BACKUP_WEBHOOK_SECRET }}
+    steps:
+      - name: Trigger backup endpoint
+        run: >
+          curl -X GET "${BACKUP_URL}?secret=${BACKUP_WEBHOOK_SECRET}"
+          -H "Content-Type: application/json"
+          --fail 

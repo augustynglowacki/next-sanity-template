@@ -1,0 +1,33 @@
+{
+  "name": "next-sanity-template",
+  "author": "Augustyn Glowacki <augustyndev@gmail.com>",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build --filter=next-sanity-template-frontend",
+    "start": "turbo run start --filter=next-sanity-template-frontend",
+    "tsc": "turbo run tsc --filter=next-sanity-template-frontend",
+    "lint": "turbo run lint --filter=next-sanity-template-frontend",
+    "lint-staged": "lint-staged",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "prepare": "husky",
+    "sanity:deploy": "turbo run deploy --filter=next-sanity-template-studio",
+    "sanity:deploy-graphql": "turbo run deploy-graphql --filter=next-sanity-template-studio",
+    "sanity:dataset:export": "turbo run dataset:export --filter=next-sanity-template-studio",
+    "sanity:dataset:export-staging": "turbo run dataset:export-staging --filter=next-sanity-template-studio",
+    "sanity:dataset:delete-staging": "turbo run dataset:delete-staging --filter=next-sanity-template-studio",
+    "sanity:dataset:import-to-staging": "turbo run dataset:import-to-staging --filter=next-sanity-template-studio",
+    "sanity:dataset:import-to-production": "turbo run dataset:import-to-production --filter=next-sanity-template-studio"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@10.15.0"
+}

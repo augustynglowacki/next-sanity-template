@@ -1,0 +1,56 @@
+.section {
+  @apply relative;
+  @apply scroll-mt-24 bg-secondary-light py-16 md:scroll-mt-40 md:py-24;
+}
+
+.container {
+  @apply mx-auto max-w-[1440px] overflow-x-hidden px-6 2xl:px-[90px];
+}
+
+.gridContainer {
+  @apply grid items-start gap-8 lg:grid-cols-2 lg:gap-16;
+}
+
+.contentContainer {
+  @apply space-y-8 md:space-y-6;
+}
+
+.title {
+  @apply max-w-[600px] text-balance;
+}
+
+.description {
+  @apply !mt-2 max-w-[500px] lg:!mt-6;
+}
+
+.topic {
+  @apply space-y-2;
+}
+
+.topicDescription {
+  @apply text-gray-600;
+}
+
+.audience {
+  @apply space-y-2;
+}
+
+.audienceTitle {
+  @apply font-semibold text-secondary-darker;
+}
+
+.audienceDescription {
+  @apply text-gray-600;
+}
+
+.iconWrapper {
+  @apply flex h-10 w-10 items-center justify-center rounded bg-primary-accent;
+}
+
+.iconGroup {
+  @apply mb-2 flex items-center gap-3;
+}
+
+.link {
+  @apply !text-primary transition-colors hover:!text-primary-dark;
+}

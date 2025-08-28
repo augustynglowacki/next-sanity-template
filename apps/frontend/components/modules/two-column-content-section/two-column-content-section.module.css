@@ -1,0 +1,43 @@
+.section {
+  @apply relative my-16 scroll-mt-24 md:my-24 md:scroll-mt-40;
+}
+
+.section:nth-of-type(even) {
+  @apply my-0 scroll-mt-16 bg-secondary-light py-16 md:my-0 md:scroll-mt-20 md:py-24;
+}
+
+.container {
+  @apply mx-auto max-w-[1440px] overflow-x-hidden px-6 2xl:px-[90px];
+}
+
+.container[data-no-margin-top='true'] {
+  @apply !pt-0;
+}
+
+.container[data-no-margin-bottom='true'] {
+  @apply !pb-0;
+}
+
+.gridContent {
+  @apply grid items-start gap-4 lg:grid-cols-2 lg:gap-16;
+}
+
+.col {
+  @apply flex flex-col;
+}
+
+.title {
+  @apply !mb-2 max-w-[600px] text-balance lg:!mb-6;
+}
+
+.imageWrapper {
+  @apply relative mt-4 w-full lg:mt-6;
+}
+
+.image {
+  @apply h-full w-full rounded-lg object-cover;
+}
+
+.link {
+  @apply !text-primary transition-colors hover:!text-primary-dark;
+}

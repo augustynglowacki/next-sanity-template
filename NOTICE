@@ -1,0 +1,57 @@
+Copyright (c) 2025 Augustyn Glowacki
+All Rights Reserved
+
+This product includes software developed by Augustyn Glowacki and incorporates the following third-party packages:
+
+Main app dependencies:
+- @sanity/client
+- @sanity/image-url
+- @svgr/webpack
+- autoprefixer
+- clsx
+- lucide-react
+- next
+- react
+- react-dom
+
+Main app devDependencies:
+- @next/bundle-analyzer
+- @next/eslint-plugin-next
+- @portabletext/react
+- @portabletext/types
+- @types/node
+- @types/react
+- @types/react-dom
+- @typescript-eslint/eslint-plugin
+- @typescript-eslint/parser
+- eslint
+- eslint-config-next
+- eslint-plugin-simple-import-sort
+- husky
+- lint-staged
+- postcss
+- prettier
+- prettier-plugin-tailwindcss
+- tailwindcss
+- typescript
+
+Sanity Studio dependencies:
+- lucide-react
+- react
+- react-dom
+- sanity
+- @sanity/vision
+- sanity-plugin-media
+- styled-components
+- vite-plugin-svgr
+
+Sanity Studio devDependencies:
+- @sanity/eslint-config-studio
+- @types/react
+- eslint
+- prettier
+- typescript
+
+Each third-party package is provided under its own license. See the respective package documentation for details.
+
+This list may not be complete and may include additional dependencies or sub-dependencies not explicitly listed here. 

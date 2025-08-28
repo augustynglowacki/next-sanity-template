@@ -1,0 +1,63 @@
+.section {
+  @apply relative bg-white;
+}
+
+.container {
+  @apply mx-auto max-w-[1440px] overflow-x-hidden px-6 py-12 lg:flex lg:min-h-[calc(100vh-7rem)] lg:items-center 2xl:px-[90px];
+}
+
+.contentContainer {
+  @apply max-w-[1200px] space-y-4 text-left md:space-y-4;
+}
+
+.dateLocation {
+  @apply inline-block max-w-[252px] text-balance rounded-lg bg-[#37537e] px-2 py-1 text-[13px] text-white mobile-sm:text-sm sm:max-w-full md:text-base lg:px-3 lg:py-1.5;
+}
+
+.buttonContainer {
+  @apply !mt-4 flex flex-col items-start gap-3 md:flex-row lg:!mt-6 lg:gap-4;
+}
+
+.title {
+  @apply !my-6 text-gray-900 lg:!mb-10 lg:!mt-10;
+}
+
+.description {
+  @apply !mt-2 max-w-[500px] text-gray-600 lg:!mt-6;
+}
+
+.imageContainer {
+  @apply relative;
+}
+
+.imageWrapper {
+  @apply relative mt-4 h-[150px] overflow-hidden rounded-lg sm:h-[250px] md:h-[300px] lg:mt-0;
+}
+
+.imageOverlay {
+  @apply absolute inset-0 bg-primary [clip-path:polygon(0%_0%,100%_0%,100%_100%,20%_100%,0%_70%)];
+}
+
+.imageOverlay[data-has-background-image='true'] {
+  @apply bg-transparent;
+}
+
+.backgroundImage {
+  @apply object-cover object-center;
+}
+
+.logoWrapper {
+  @apply relative !mb-6 mt-2 flex max-w-[600px] justify-center lg:!mb-0 lg:ml-auto lg:mt-12;
+}
+
+.logo {
+  @apply h-full w-full object-cover;
+}
+
+.showDesktop {
+  @apply hidden lg:block;
+}
+
+.showMobile {
+  @apply block lg:hidden;
+}

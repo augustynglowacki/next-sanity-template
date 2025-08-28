@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Explicit h1 font size for sectioning elements - fix Google Page Speed Insights error */
+h1 {
+  @apply text-[1.8rem] md:text-[3.25rem];
+}

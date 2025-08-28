@@ -1,0 +1,71 @@
+.accordion {
+  all: unset;
+  @apply flex flex-col;
+}
+
+.item {
+  all: unset;
+  @apply border-b border-l-0 border-r-0 border-t-0 border-solid border-gray-200;
+  @apply overflow-hidden;
+}
+
+.item:last-child {
+  @apply border-b-0;
+}
+
+.trigger {
+  all: unset;
+  @apply flex w-full items-center justify-between;
+  @apply py-4 md:py-6;
+  @apply cursor-pointer select-none;
+  @apply transition-colors duration-300;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title {
+  @apply flex-1 pr-4 text-left;
+}
+
+.icon {
+  @apply h-4 w-4 flex-shrink-0;
+  transition: transform 150ms ease-in-out;
+}
+
+.item[data-is-open='true'] .icon {
+  @apply rotate-180 transform;
+}
+
+.content {
+  @apply overflow-hidden;
+  @apply transition-all duration-300 ease-in-out;
+  will-change: height;
+}
+
+.content[data-is-open='false'] {
+  @apply opacity-0;
+  height: 0 !important;
+}
+
+.content[data-is-open='true'] {
+  @apply opacity-100;
+}
+
+.content[data-is-visible='false'] {
+  @apply opacity-0;
+}
+
+.content[data-is-visible='true'] {
+  @apply opacity-100;
+}
+
+.content > * {
+  @apply pb-4 md:pb-6;
+}
+
+.hideTablet {
+  @apply hidden md:block;
+}
+
+.showTablet {
+  @apply block md:hidden;
+}

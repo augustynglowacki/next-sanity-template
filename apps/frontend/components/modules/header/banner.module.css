@@ -1,0 +1,39 @@
+.banner {
+  @apply w-full bg-primary-dark py-1 font-sans text-sm text-white transition-transform duration-300;
+}
+
+.container {
+  @apply mx-auto flex max-w-[1440px] items-center justify-center px-6 2xl:px-[90px];
+}
+
+.content {
+  @apply my-1 flex flex-col items-center justify-center gap-2 text-balance text-center lg:flex-row;
+  @apply w-full;
+}
+
+.content p {
+  @apply text-center lg:text-left;
+}
+
+@media (max-width: 1023px) {
+  .button {
+    @apply w-auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    @apply flex-nowrap;
+  }
+  .button {
+    @apply -ml-3 whitespace-nowrap;
+  }
+}
+
+.showDesktop {
+  @apply hidden lg:flex;
+}
+
+.showMobile {
+  @apply flex lg:hidden;
+}

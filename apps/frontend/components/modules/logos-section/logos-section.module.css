@@ -1,0 +1,230 @@
+.section {
+  @apply relative my-10 bg-white md:my-24;
+  @apply scroll-mt-24;
+}
+
+.container {
+  @apply mx-auto max-w-[1440px] overflow-x-hidden px-6 2xl:px-[90px];
+}
+
+.content {
+  @apply z-20 w-full overflow-hidden;
+}
+
+.doubleColumnContent {
+  @apply z-20 w-full overflow-hidden lg:grid lg:grid-cols-2 lg:items-center lg:gap-8;
+}
+
+.subline {
+  @apply mb-1 uppercase lg:mb-4;
+}
+
+.doubleColumnSubline {
+  @apply mb-1 uppercase lg:mb-0;
+}
+
+.desktopLogos {
+  @apply hidden items-center justify-between gap-6 lg:flex;
+}
+
+/* Single column mode */
+.container:not(:has(.doubleColumnContent)) .desktopLogos {
+  @apply justify-start;
+}
+
+/* Double column mode */
+.doubleColumnContent .desktopLogos {
+  @apply justify-between;
+}
+
+.logoItem {
+  @apply relative;
+}
+
+.logoItem:not([data-colorful='true']) {
+  @apply grayscale;
+}
+
+.logoLink {
+  @apply transition-opacity hover:opacity-80;
+}
+
+.marqueeWrapper {
+  @apply relative w-full overflow-hidden;
+}
+
+/* Hide marquee on desktop for single column when 4 or fewer logos */
+@media (min-width: 1024px) {
+  .container:not(:has(.doubleColumnContent)) .marqueeWrapper {
+    @apply hidden;
+  }
+
+  .container:not(:has(.doubleColumnContent)) .desktopLogos {
+    @apply flex;
+  }
+}
+
+/* Show marquee on mobile for single column */
+@media (max-width: 1023px) {
+  .container:not(:has(.doubleColumnContent)) .desktopLogos {
+    @apply hidden;
+  }
+}
+
+.marqueeTrack {
+  @apply flex w-max items-center;
+  animation: marqueeScroll 20s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .marqueeTrack {
+    animation-duration: 35s;
+  }
+}
+
+/* Animation duration based on logo count for all modes */
+.marqueeTrack[data-logo-count='5'] {
+  animation-duration: 40s;
+}
+
+.marqueeTrack[data-logo-count='6'] {
+  animation-duration: 45s;
+}
+
+.marqueeTrack[data-logo-count='7'] {
+  animation-duration: 50s;
+}
+
+.marqueeTrack[data-logo-count='8'] {
+  animation-duration: 55s;
+}
+
+.marqueeTrack[data-logo-count='9'] {
+  animation-duration: 60s;
+}
+
+.marqueeTrack[data-logo-count='10'] {
+  animation-duration: 65s;
+}
+
+.marqueeTrack[data-logo-count='11'] {
+  animation-duration: 70s;
+}
+
+.marqueeTrack[data-logo-count='12'] {
+  animation-duration: 75s;
+}
+
+.marqueeTrack[data-logo-count='13'] {
+  animation-duration: 85s;
+}
+
+.marqueeTrack[data-logo-count='14'] {
+  animation-duration: 90s;
+}
+
+.marqueeTrack[data-logo-count='15'] {
+  animation-duration: 95s;
+}
+
+.marqueeTrack[data-logo-count='16'] {
+  animation-duration: 100s;
+}
+
+.marqueeTrack[data-logo-count='17'] {
+  animation-duration: 105s;
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='5'] {
+  animation-duration: calc(40s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='6'] {
+  animation-duration: calc(45s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='7'] {
+  animation-duration: calc(50s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='8'] {
+  animation-duration: calc(55s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='9'] {
+  animation-duration: calc(60s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='10'] {
+  animation-duration: calc(65s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='11'] {
+  animation-duration: calc(70s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='12'] {
+  animation-duration: calc(75s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='13'] {
+  animation-duration: calc(80s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='14'] {
+  animation-duration: calc(85s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='15'] {
+  animation-duration: calc(90s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='16'] {
+  animation-duration: calc(95s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='17'] {
+  animation-duration: calc(100s / 1.5);
+}
+
+.doubleColumnContent .marqueeTrack[data-logo-count='18'] {
+  animation-duration: calc(105s / 1.5);
+}
+
+.logoItemMarquee {
+  @apply relative mx-7;
+}
+
+/* Reset margins for first/last items in desktop non-marquee mode */
+@media (min-width: 1024px) {
+  .container:not(:has(.doubleColumnContent)) .desktopLogos .logoItemMarquee:first-child {
+    @apply ml-0;
+  }
+
+  .container:not(:has(.doubleColumnContent)) .desktopLogos .logoItemMarquee:last-child {
+    @apply mr-0;
+  }
+}
+
+.logoItemMarquee:not([data-colorful='true']) {
+  @apply grayscale;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gradientOverlayLeft {
+  @apply absolute bottom-0 left-0 top-0 z-10 w-[100px];
+  background: linear-gradient(to right, white, transparent);
+}
+
+.gradientOverlayRight {
+  @apply absolute bottom-0 right-0 top-0 z-10 w-[100px];
+  background: linear-gradient(to left, white, transparent);
+}

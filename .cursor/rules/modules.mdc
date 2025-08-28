@@ -1,0 +1,739 @@
+---
+description: 
+globs: src/*
+alwaysApply: true
+---
+## URGENT Notes
+- Read current file contents first before making unnecessary changes
+- When changing existing sections, follow their current structure rather than forcing new guidelines
+
+## Project Structure
+
+This is a Turborepo monorepo with two main applications. All scripts can be run from root (e.g., `pnpm studio:deploy`):
+
+### Sanity Studio (`/apps/studio`)
+
+The CMS backend built with Sanity:
+
+```
+/apps/studio/
+├── schemas/           # Content type definitions
+│   ├── shared-elements/ # Reusable field components
+│   │   ├── description-component.ts    # Rich text field
+│   │   ├── headline-with-highlight-component.ts  # Title with highlight
+│   │   ├── icon-component.ts          # Icon selector
+│   │   ├── link-component.ts          # Link/button field
+│   │   ├── section-id.ts              # Section anchor ID
+│   │   └── section-styles.ts          # Section spacing controls
+│   ├── collections/   # Reusable content types
+│   │   ├── footer.ts      # Global footer
+│   │   ├── header.ts      # Global header
+│   │   ├── site-settings.ts  # Site configuration
+│   │   └── speaker.ts     # Speaker profiles
+│   ├── page-templates/ # Document schemas
+│   │   └── page.ts     # Standard page template
+│   └── sections/     # Section schemas with reusable fragments
+│       ├── hero-section/
+│       │   ├── hero-section.proxy.ts        # Section entry point with 'createSectionProxy' utility
+│       │   └── hero-section.schema.ts # Section schema
+│       ├── about-section/
+│       ├── cta-section/
+│       └── etc...
+├── plugins/          # Studio customizations
+│   └── icon-picker/  # Custom icon selector
+├── desk-structure.ts # Studio navigation/organization
+└── backups/         # Dataset backup storage
+```
+
+### Next.js Frontend (`/apps/frontend`)
+
+The frontend application built with Next.js:
+
+```
+/apps/frontend/
+├── app/             # Next.js App Router
+│   ├── api/         # API endpoints
+│   │   ├── backup/  # Dataset backup handler
+│   │   └── revalidate-all/  # Content revalidation
+│   ├── [[...slug]]/      # Dynamic page routes (with catch-all, index page is at /)
+│   └── layout.tsx   # Root layout (fonts, providers)
+├── components/      # React components
+│   ├── elements/    # Base UI components
+│   │   ├── accordion/   # Expandable sections
+│   │   ├── button/      # Button/link wrapper
+│   │   ├── heading/     # Text headings (h1-h6)
+│   │   ├── icon/        # Icon system
+│   │   ├── image/       # Next.js Image wrapper
+│   │   ├── link/        # Next.js Link wrapper
+│   │   ├── paragraph/   # Text blocks
+│   │   └── reveal-on-scroll/  # Scroll animations
+│   ├── modules/     # Page sections
+│   │   ├── two-column-content-section/
+│   │   ├── cta-section/
+│   │   ├── footer/
+│   │   ├── header/
+│   │   └── hero-section/
+│   ├── portable-text-elements/  # Sanity rich text
+│   │   ├── description/         # Text blocks
+│   │   └── headline-with-highlight/  # Titles
+│   └── templates/   # Layout templates
+├── lib/
+│   ├── metadata/    # SEO helpers
+│   └── sanity/      # CMS integration
+│       ├── client.ts   # Sanity client
+│       ├── queries.ts  # GROQ exports
+│       └── queries/    # Query fragments
+│           ├── shared-elements/  # Field fragments
+│           ├── collections/      # Document queries
+│           ├── page-templates/   # Page queries
+│           └── sections/         # Section queries\
+│               ├── cta-section/
+│               │   ├── cta-section.fragment.ts
+│               │   └── cta-section.proxy.ts
+│               ├── hero-section/
+│               │   ├── hero-section.fragment.ts
+│               │   └── hero-section.proxy.ts
+└── types/          # TypeScript definitions
+```
+
+## Basic Setup
+- Use pnpm for package management
+- Use kebab-case for naming files, never camelCase
+- Base path for components: `/components`
+- Base path for Sanity schemas: `/studio/schemas`
+
+## Export and Import Conventions
+- Always use default exports for section components
+- Follow the consistent file structure pattern: component folder should match the component file name (e.g., `hero-section/hero-section.tsx`)
+- When importing, maintain the same pattern used across the codebase:
+```tsx
+// ✅ Good - follows consistent pattern used everywhere
+import Button from '@/components/elements/button/button';
+import Hero from '@/components/modules/hero-section/hero-section';
+import Icon from '@/components/elements/icon/icon';
+
+// ❌ Bad - breaks the established pattern
+import { Hero } from '@/components/modules/hero-section';
+```
+- Client-side components can use named exports (e.g., `hero-section-client.tsx`)
+- Types should use named exports (e.g., `hero-section.types.ts`)
+## Typography and Rich Text Components
+
+### Portable Text Elements (for Sanity Content)
+- Use when rendering rich text content from Sanity (most cases)
+- Located in `/components/portable-text-elements/`:
+  - `<HeadlineWithHighlight value={title} size="xxl" as="h2" />` - For titles/headlines with highlight support
+  - `<Description value={description} size="xl" />` - For rich text blocks
+- Example from CTA section:
+```tsx
+{title && (
+  <HeadlineWithHighlight
+    value={title}
+    size="xxl"
+    as="h2"
+    className={styles.title}
+    color="primary"
+    highlightColor="primary-light"
+  />
+)}
+{description && (
+  <Description
+    value={description}
+    size="xl"
+    className={styles.description}
+    color="primary"
+  />
+)}
+```
+
+### Raw Typography Components (for String Content)
+- Use only for simple string content (not from Sanity)
+- Located in `/components/elements/`:
+  - `<Heading as="h1" size="xl">Title</Heading>` - For simple text headings
+  - `<Paragraph size="l">Text</Paragraph>` - For simple text paragraphs
+- Example from CTA section:
+```tsx
+{note && (
+  <Paragraph size="m" className={styles.note} color="primary">
+    {note}
+  </Paragraph>
+)}
+```
+
+> **Important:** 
+> - Use Portable Text Elements for Sanity content (they handle rich text)
+> - Use raw Typography Components only for simple strings
+> - Never add typography-related className props (use size/weight/color props instead)
+> - Only use className for layout/spacing
+> - **Do not set fonts or text styles at the component level** - all typography is handled by the typography components with fonts configured in `tailwind.config.ts` and `layout.tsx`
+
+## Button Usage
+- Use the `Button` component from `/components/elements/button/button.tsx` for all button UI.
+- To create a button that acts as a link, pass the `href` prop directly to the `Button` component. **Do not wrap the Button in a `Link` element.**
+- The Button will render as an anchor tag when `href` is provided, and as a `<button>` otherwise.
+- Example:
+```tsx
+<Button label="Go back home" href="/" fullWidth variant="primary" size="md" />
+```
+- For interactive links such as cards, always use the `Link` element from `/components/elements/link/link.tsx` instead of Button. This ensures correct semantics and accessibility for non-button interactive elements.
+- Example:
+```tsx
+<Link href="/speakers/123" className="card">
+  <CardContent />
+</Link>
+```
+
+## Section Creation Guide (Complete Example)
+
+### 1. Create Section Files
+Create a new directory in `/studio/schemas/sections/example-section/` with these files:
+
+File: `/studio/schemas/sections/example-section/example-section.schema.ts`
+```ts
+export const exampleFields = [
+  { name: 'title', type: 'headlineWithHighlightComponent' },
+  { name: 'description', type: 'descriptionComponent' },
+  { name: 'button', type: 'linkComponent' },
+  { name: 'sectionId', type: 'sectionId' }
+];
+```
+
+File: `/studio/schemas/sections/example-section/example-section.proxy.ts`
+```ts
+import { RocketIcon } from '@sanity/icons';
+import { exampleFields } from './example-section.schema';
+import { createSectionProxy } from '../../../utils/create-section-proxy';
+
+export default createSectionProxy({
+  name: 'exampleModule',
+  title: 'Example Section',
+  icon: RocketIcon,
+  fields: exampleFields,
+  referenceTo: 'example'
+});
+```
+
+File: `/studio/schemas/sections/example/index.ts`
+```ts
+export { default as exampleSection } from './example-section';
+export { exampleFields } from './example-section.schema';
+```
+
+### 2. Import Schema in Studio
+File: `/studio/schemas/index.ts`
+```ts
+import { exampleSection } from './sections/example';
+
+export const schemaTypes = [
+  // ... other schemas
+  exampleSection
+];
+```
+
+### 4. Create GROQ Fragment
+File: `/lib/sanity/queries/sections/section-fragments/section-fragments.ts`
+```ts
+export const exampleFragment = `
+  title[] { ${headlineFragment} },
+  description[] { ${descriptionFragment} },
+  button { ${linkFragment} },
+  sectionId
+`;
+```
+
+### 5. Create Section Query
+File: `/lib/sanity/queries/sections/sections.ts`
+```ts
+export const exampleSection = `
+  _type,
+  isReusedContent,
+  reusedContent-> {
+    ${exampleFragment}
+  },
+  !isReusedContent => {
+    ${exampleFragment}
+  }
+`;
+```
+
+### 6. Create Frontend Types
+File: `/components/modules/example-section/example-section.types.ts`
+```ts
+import type { PortableTextBlock } from '@portabletext/types';
+import type { BaseSection } from '@/types/base';
+import type { LinkComponent } from '@/types/link';
+
+export interface ExampleSectionData extends BaseSection {
+  _type: 'exampleSection';
+  title?: PortableTextBlock[];
+  description?: PortableTextBlock[];
+  button?: LinkComponent;
+  sectionId?: string;
+  sectionStyles?: {
+    removeTopSpacing?: boolean;
+    removeBottomSpacing?: boolean;
+  };
+}
+```
+
+### 7. Add to Section Union
+File: `/types/sections.ts`
+```ts
+import type { ExampleSectionData } from '@/components/modules/example-section/example-section.types';
+
+export type Section =
+  | HeroSectionData
+  | AboutSectionData
+  | ExampleSectionData // <-- add here
+  | OtherSectionData;
+```
+
+### 8. Create React Component
+File: `/components/modules/example-section/example-section.tsx`
+```tsx
+import type { ExampleSectionData } from './example-section.types';
+import styles from './example-section.module.css';
+import { HeadlineWithHighlight, Description } from '@/components/portable-text-elements';
+import { Button } from '@/components/elements';
+// Only import RevealOnScroll if animations are requested
+// import { RevealOnScroll } from '@/components/elements/reveal-on-scroll';
+
+export default function ExampleSection({
+  title,
+  description,
+  button,
+  sectionId,
+  sectionStyles
+}: ExampleSectionData) {
+  return (
+    <section id={sectionId} className={styles.section}>
+      <div 
+        className={styles.container}
+        data-no-margin-top={sectionStyles?.removeTopSpacing}
+        data-no-margin-bottom={sectionStyles?.removeBottomSpacing}
+      >
+        {/* By default, don't wrap in RevealOnScroll unless specifically requested */}
+        {title && (
+          <HeadlineWithHighlight
+            value={title}
+            size="xxl"
+            as="h2"
+            className={styles.title}
+            color="primary"
+          />
+        )}
+        {description && (
+          <Description
+            value={description}
+            size="xl"
+            className={styles.description}
+            color="primary"
+          />
+        )}
+        {button && (
+          <Button
+            {...button}
+            variant="primary"
+            size="lg"
+            className={styles.button}
+          />
+        )}
+
+        {/* Example with RevealOnScroll (only when animations are requested):
+        <RevealOnScroll>
+          {title && (
+            <HeadlineWithHighlight
+              value={title}
+              size="xxl"
+              as="h2"
+              className={styles.title}
+              color="primary"
+            />
+          )}
+        </RevealOnScroll>
+        <RevealOnScroll delay={0.1}>
+          {description && (
+            <Description
+              value={description}
+              size="xl"
+              className={styles.description}
+              color="primary"
+            />
+          )}
+        </RevealOnScroll>
+        <RevealOnScroll delay={0.2}>
+          {button && (
+            <Button
+              {...button}
+              variant="primary"
+              size="lg"
+              className={styles.button}
+            />
+          )}
+        </RevealOnScroll>
+        */}
+      </div>
+    </section>
+  );
+}
+```
+
+### 9. Add Styles
+File: `/components/modules/example-section/example-section.module.css`
+```css
+.section {
+  @apply py-10 lg:py-24;
+  @apply scroll-mt-20;
+}
+
+.container {
+  @apply max-w-[1440px] mx-auto px-6 2xl:px-[90px] overflow-x-hidden;
+}
+
+.title {
+  @apply mb-4 lg:mb-6;
+}
+
+.description {
+  @apply mb-6 lg:mb-8;
+}
+
+.button {
+  @apply w-full lg:w-auto;
+}
+```
+
+### 10. Add to Page Layout Switch
+File: `/components/templates/page-layout/page-layout.tsx`
+```tsx
+import ExampleSection from '@/components/modules/example-section/example-section';
+// ...
+case 'exampleSection':
+  return <ExampleSection {...section} />;
+```
+
+### 11. Add to Desk Structure
+File: `/studio/desk-structure.ts`
+```ts
+// Inside the Reusable Sections Vault list items:
+S.documentTypeListItem('example').title('Example'),
+
+// And ensure the document type is added to the schema types:
+export const schemaTypes = [
+  // ... other schemas
+  example,
+  exampleModule
+];
+```
+
+> **Important Notes:**
+> - The desk structure determines how your section appears in the Sanity Studio sidebar
+> - Add the document type to both the schema types and the desk structure
+> - Follow the existing pattern for section organization in the vault
+> - The document type name must match your `referenceTo` field in the section schema
+
+## Best Practices
+
+### Error Handling & Data Safety
+- Always handle unpredictable or undefined data gracefully
+- Use optional chaining (`?.`) and nullish coalescing (`??`) for Sanity data
+- Provide meaningful fallbacks for missing content
+
+### Performance & Optimization
+- Use Next.js Image component for all images with proper `sizes` prop
+- Implement proper section IDs for navigation and anchor links
+- Use shared fragments to ensure consistent field selection across queries
+
+### Color System
+Available accent colors for components, defined in `tailwind.config.ts`:
+- `primary`
+- `primary-light`
+- `primary-lighter`
+- `primary-dark`
+- `secondary`
+- `secondary-light`
+- `secondary-dark`
+- `secondary-darker`
+- `secondary-darkest`
+
+For text and common items, use `text-gray-*`, `text-white`, or `text-black`. Reserve primary/secondary colors for accents and highlights.
+
+### Accessibility
+- Provide meaningful `alt` text for all images, try to pass a value from the content (for example, card title)
+- Use semantic HTML elements and proper heading hierarchy
+- Ensure keyboard navigation works for all interactive elements
+
+## Component Creation Guidelines
+1. Create component folder structure:
+   ```
+   components/modules/component-name-section/
+   ├── component-name-section.tsx
+   ├── component-name-section.types.ts
+   └── component-name-section.module.css
+   ```
+
+2. For client-side logic:
+   - Create `component-name-section-client.tsx` with `'use client'`
+   - Keep main component as server component
+   - Isolate client logic to minimize JS
+
+3. Component Types:
+   - Elements: Basic UI components
+   - Modules: Page sections with Sanity integration, Footer, Header, etc.
+   - Portable Text Elements: Rich text components
+   - Templates: Layout components
+
+4. Shared Components:
+   - Use elements from `/components/elements/*`
+   - Use portable text elements from `/components/portable-text-elements/*`
+
+## RevealOnScroll Component
+> **Important:** Only use RevealOnScroll when specifically requested. By default, components should render without animations.
+
+- Use for scroll-based reveal animations when requested
+- Always wrap individual DOM elements (not groups) to create a staggered reveal effect. For example, wrap each Heading, Paragraph, or Button separately if you want them to animate in sequence.
+- Props:
+  ```tsx
+  type RevealOnScrollProps = {
+    variant?: 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right';
+    threshold?: number;  // Intersection observer threshold (0-1)
+    delay?: number;      // Animation delay in seconds
+    mobileDisabled?: boolean;
+    className?: string;
+    fullHeight?: boolean;
+  };
+  ```
+- Example usage (only when animations are requested):
+```tsx
+<RevealOnScroll variant="fade-up" delay={0.2}>
+  <YourComponent />
+</RevealOnScroll>
+```
+- Features:
+  - Respects `prefers-reduced-motion`
+  - Mobile-friendly with optional disable
+  - Customizable animation variants
+  - Configurable threshold and delay
+  - Full height support
+
+## Icon System
+- Use `<Icon />` from `/components/elements/icon`
+- Configure in Sanity schemas using string options
+- Available icons defined in `icons.ts`
+- Supports custom SVG and Lucide icons
+- Always provide fallback icons
+- Add new icons to `studio/plugins/icon-picker`
+-
+## Image Guidelines
+- All image types must use `BaseImage` (i.e. `{ asset: ImageAssetType }`) everywhere in types and props.
+- Always use the shared `<Image />` component from `/components/elements/image`.
+- Always pass the full `BaseImage` object to `<Image />`, never `.asset` or just the url.
+- Always provide a meaningful `alt` text. If not present in the asset, use a fallback from the content (e.g., speaker name, logo name, etc.).
+- Example usage:
+```tsx
+<figure
+  className={styles.imageWrapper}
+  style={{ aspectRatio: speaker.image?.asset?.metadata?.dimensions?.aspectRatio }}
+>
+  <Image
+    src={speaker.image}
+    alt={speaker.fullName || speaker.image?.asset?.altText || ''}
+    fill
+    className={styles.image}
+    sizes="80px"
+  />
+</figure>
+
+<figure
+  className={styles.imageWrapper}
+  style={{ aspectRatio: logo.asset?.metadata?.dimensions?.aspectRatio }}
+>
+  <Image
+    src={logo}
+    alt={logo.name || logo.asset?.altText || ''}
+    fill
+    className={styles.image}
+    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+  />
+</figure>
+```
+
+```css
+.imageWrapper {
+  @apply relative w-full;
+}
+
+.image {
+  @apply w-full h-full object-cover;
+}
+```
+
+## Styling Guidelines
+- Use CSS modules with @apply directives
+- Default breakpoint: `lg:` (not `md:`)
+- Avoid circular dependencies with Tailwind:
+  - Don't use Tailwind utility classes as CSS module classNames
+  - Example: `.grid` class can't be used as a CSS module className because it's a Tailwind utility
+  - Instead, use descriptive class names like `.gridContainer` or `.gridLayout`
+Key spacing principles:
+  - Prefer Tailwind's spacing scale over hardcoded values
+  - Use rem/em units for typography and spacing
+  - Avoid px units except for container max-widths, 1px borders, and shadow offsets
+- Standard section styling:
+```css
+.section {
+  @apply py-10 lg:py-24;
+  @apply scroll-mt-20;
+}
+
+.container {
+  @apply max-w-[1440px] mx-auto px-6 2xl:px-[90px] overflow-x-hidden;
+}
+```
+- Use data-* attributes for variants instead of clsx
+## Sanity Integration
+
+### Important Distinctions: Sanity vs. Frontend
+
+- **Module Organization**:
+  - Each section has its own directory in `/studio/schemas/sections/`
+  - Section schemas (`section-name.schema.ts`) define the core schema fields
+  - Section entry points (`section-name.proxy.ts`) use `createSectionProxy` utility
+  - GROQ fragments in `/lib/sanity/queries/sections/section-fragments/` mirror the schema structure
+  - Section queries in `/lib/sanity/queries/sections/sections.ts` handle reusable content
+
+> **Important Notes:**
+> - The `createSectionProxy` utility automatically adds reusable content fields
+> - Each section can be either standalone or reference reusable content
+> - Section queries handle both cases through conditional GROQ
+
+### Schema Patterns
+- Each section schema is defined using `createSectionProxy` utility
+- Base fields are defined in section fragments for reuse
+- Preview configurations can be customized per section
+- Optional section styles can be added to control spacing:
+  ```ts
+  // In your section fragment:
+  export const exampleFields = [
+    { name: 'title', type: 'headlineWithHighlightComponent' },
+    { name: 'description', type: 'descriptionComponent' },
+    { name: 'sectionStyles', type: 'sectionStyles' }, // Optional spacing controls
+    { name: 'sectionId', type: 'sectionId' }
+  ];
+  ```
+  This adds optional controls in Sanity Studio to:
+  - Remove top spacing (`removeTopSpacing`)
+  - Remove bottom spacing (`removeBottomSpacing`)
+  
+  Example usage in component:
+  ```tsx
+  <div 
+    className={styles.container} 
+    data-no-margin-top={sectionStyles?.removeTopSpacing}
+    data-no-margin-bottom={sectionStyles?.removeBottomSpacing}
+  >
+  ```
+
+  ```css
+  .container[data-no-margin-top='true'] {
+    @apply !pt-0;
+  }
+
+  .container[data-no-margin-bottom='true'] {
+    @apply !pb-0;
+  }
+  ```
+
+- Example of a complete section:
+
+```ts
+import { RocketIcon } from '@sanity/icons';
+import { ctaFields } from './cta-section.schema';
+import { createSectionProxy } from '../../../utils/create-section-proxy';
+
+export default createSectionProxy({
+  name: 'ctaModule',
+  title: 'CTA',
+  icon: RocketIcon,
+  fields: ctaFields,
+  referenceTo: 'cta',
+  customPreview: {
+    select: {
+      title: 'title',
+      hideSection: 'hideSection',
+      isReusedContent: 'isReusedContent',
+      reusedContent: 'reusedContent'
+    },
+    prepare: (props) => ({
+      title: props.title || 'Untitled CTA',
+      subtitle: props.hideSection ? '(Hidden)' : '',
+      media: RocketIcon
+    })
+  }
+});
+```
+
+## Page Layout and Reusable Content
+
+> **Important:** Individual components should NEVER handle reusable content logic themselves. All reusable content mapping MUST be done within the page layout using the `mapDataToSection` utility. This ensures consistent handling of reusable content across all sections.
+
+### Page Layout Structure
+The page layout system handles rendering of all sections with proper data mapping for reusable content:
+
+File: `/components/templates/page-layout/page-layout.tsx`
+```tsx
+import { mapDataToSection } from '@/lib/utils/map-data-to-section';
+
+function Section({ section }: { section: SectionType }) {
+  switch (section._type) {
+    case 'heroModule':
+      return <Hero {...mapDataToSection(section)} />;
+    case 'aboutModule':
+      return <About {...mapDataToSection(section)} />;
+    case 'contentSectionModule':
+      return <ContentSection {...mapDataToSection(section)} />;
+    // ... other sections
+    default:
+      return null;
+  }
+}
+
+export default function PageLayout({ sections }: PageLayoutProps) {
+  return (
+    <BaseLayout>
+      <main>
+        {sections?.length > 0 &&
+          sections.map((section) => <Section section={section} key={section._key} />)}
+      </main>
+    </BaseLayout>
+  );
+}
+```
+
+### Reusable Content Mapping
+The `mapDataToSection` utility handles merging reusable content data:
+
+File: `/lib/utils/map-data-to-section.ts`
+```ts
+import type { ReusableContent } from '@/types/base';
+
+export function mapDataToSection<T extends { _type: string }>(section: ReusableContent<T>): T {
+  if (section.isReusedContent && section.reusedContent) {
+    const { reusedContent, ...rest } = section;
+    return { ...rest, ...reusedContent, _type: section._type };
+  }
+  const { ...rest } = section;
+  return { ...rest, _type: section._type } as T;
+}
+```
+
+> **Important Notes:**
+> - Each section can be either standalone or reference reusable content
+> - The `mapDataToSection` utility:
+>   - Handles merging reused content with section data
+>   - Preserves the original section type
+>   - Properly types the output for component props
+> - All sections must be wrapped with `mapDataToSection` in the page layout
+> - The reusable content system is handled automatically by `createSectionProxy`
+
+

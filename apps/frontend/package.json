@@ -1,0 +1,45 @@
+{
+  "name": "next-sanity-template-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "clean": "rm -rf .next",
+    "lint": "eslint --config eslint.config.mjs . --fix",
+    "format": "prettier --write .",
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/image-url": "^1.1.0",
+    "@svgr/webpack": "^8.1.0",
+    "@vercel/analytics": "^1.5.0",
+    "autoprefixer": "^10.4.21",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.542.0",
+    "next": "^15.5.2",
+    "next-sanity": "^10.0.15",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "15.5.2",
+    "@next/eslint-plugin-next": "15.5.2",
+    "@portabletext/react": "^3.2.4",
+    "@portabletext/types": "2.0.15",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@typescript-eslint/eslint-plugin": "^8.40.0",
+    "@typescript-eslint/parser": "^8.40.0",
+    "eslint": "^9.27.0",
+    "eslint-config-next": "^15.4.1",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "postcss": "^8.5.6",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3"
+  }
+}

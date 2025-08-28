@@ -1,0 +1,193 @@
+/* -------------------------------------------------------------------------- */
+/*                                Base Styles                                */
+/* -------------------------------------------------------------------------- */
+
+.button {
+  /* Layout & Flex */
+  @apply inline-flex items-center justify-center;
+  @apply rounded-full;
+  @apply border-none;
+
+  /* Typography */
+  @apply font-sans font-semibold uppercase;
+
+  /* Interactivity */
+  @apply cursor-pointer;
+  @apply transition-[background-color,border-color,color] duration-300;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                          State & Accessibility Styles                      */
+/* -------------------------------------------------------------------------- */
+
+.button:focus-visible {
+  @apply outline outline-2 outline-offset-4;
+}
+
+.button:disabled,
+.button[data-disabled='true'] {
+  @apply pointer-events-none cursor-not-allowed;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Inner Content                               */
+/* -------------------------------------------------------------------------- */
+
+.buttonInner {
+  @apply flex items-center gap-2;
+  @apply transition-[color] duration-300;
+}
+
+/* Full width modifier */
+.button[data-full-width='true'] {
+  @apply w-full sm:w-max;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Button Variants                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Primary Button
+   Used as the main call-to-action button
+   - Non-inverted: Blue background with white text
+   - Inverted: White background with blue text
+*/
+.button[data-variant='primary'] {
+  @apply bg-primary-accent text-white;
+}
+
+.button[data-variant='primary']:hover,
+.button[data-variant='primary']:focus:not(:focus-visible) {
+  @apply lg:bg-primary-accent/80;
+}
+
+.button[data-variant='primary']:focus-visible {
+  @apply bg-primary-accent/80;
+  @apply outline-primary-accent;
+}
+
+/* Secondary Button
+   Used for secondary actions
+   - Non-inverted: White background with border
+   - Inverted: Blue background with white border
+*/
+.button[data-variant='secondary'] {
+  @apply border border-solid border-primary-accent-darker bg-primary-accent-darker text-white shadow-sm;
+}
+
+.button[data-variant='secondary']:hover,
+.button[data-variant='secondary']:focus:not(:focus-visible) {
+  @apply lg:border-primary-accent-darker/80 lg:bg-primary-accent-darker/80 lg:text-white;
+}
+
+.button[data-variant='secondary']:focus-visible {
+  @apply lg:outline-primary-accent-darker;
+}
+
+/* Tertiary Button
+   Used for less prominent actions, typically text-only
+*/
+.button[data-variant='tertiary'] {
+  @apply !text-[1.125rem] !leading-[1.75rem] text-primary;
+}
+
+.button[data-variant='tertiary']:hover,
+.button[data-variant='tertiary']:focus:not(:focus-visible) {
+  @apply lg:text-primary-dark;
+}
+
+.button[data-variant='tertiary']:focus-visible {
+  @apply text-primary-dark;
+  @apply outline-primary;
+}
+
+/* Tertiary White Button
+   Used for less prominent actions on dark backgrounds
+*/
+.button[data-variant='tertiary-white'] {
+  @apply !text-[1.125rem] !leading-[1.75rem] text-white;
+}
+
+.button[data-variant='tertiary-white']:hover,
+.button[data-variant='tertiary-white']:focus:not(:focus-visible) {
+  @apply lg:text-white/80;
+}
+
+.button[data-variant='tertiary-white']:focus-visible {
+  @apply text-white/80;
+  @apply outline-white;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Disabled States                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Non-inverted disabled state */
+.button[data-variant]:disabled,
+.button[data-variant][data-disabled='true'] {
+  @apply bg-primary/30 text-white;
+  @apply border-primary/30;
+}
+
+/* Tertiary disabled state */
+.button[data-variant='tertiary']:disabled,
+.button[data-variant='tertiary'][data-disabled='true'] {
+  @apply text-primary/70;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Size Variants                                   */
+/* -------------------------------------------------------------------------- */
+
+/* Large size */
+.button[data-size='lg']:not([data-variant='tertiary']) {
+  @apply px-8 py-4 !text-[1.25rem] !leading-[1.75rem];
+}
+
+/* Medium size (default) */
+.button[data-size='md']:not([data-variant='tertiary']) {
+  @apply px-5 py-2 !text-[1rem] !leading-[1.5rem];
+}
+
+/* Small size */
+.button[data-size='sm']:not([data-variant='tertiary']) {
+  @apply px-3 py-1 !text-[0.75rem] !leading-[1.125rem];
+}
+
+/* Tertiary button sizes */
+.button[data-variant='tertiary'][data-size='sm'],
+.button[data-variant='tertiary'][data-size='md'] {
+  @apply py-0.5;
+}
+
+.button[data-variant='tertiary'][data-size='lg'] {
+  @apply py-1 !text-[1.25rem] !leading-[1.75rem];
+}
+
+/* Secondary button sizes */
+.button[data-variant='secondary'][data-size='lg'] {
+  @apply px-8 py-[0.9375rem] !text-[1.25rem] !leading-[1.75rem];
+}
+
+.button[data-variant='secondary'][data-size='md'] {
+  @apply px-6 py-[0.4375rem] !text-[1rem] !leading-[1.5rem];
+}
+
+.button[data-variant='secondary'][data-size='sm'] {
+  @apply px-3 py-[0.1875rem] !text-[0.875rem] !leading-[1.5rem];
+}
+
+/* Project context adjusted - needed for font-now line-height visual alignment */
+
+.buttonLabel {
+  @apply translate-y-px;
+}
+
+.buttonArrow {
+  @apply -translate-y-px;
+}
+
+/* Small size */
+.button[data-size='sm']:not([data-variant='tertiary']) .buttonArrow {
+  @apply h-5 w-5;
+}

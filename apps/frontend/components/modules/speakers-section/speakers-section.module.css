@@ -1,0 +1,100 @@
+.section {
+  @apply relative bg-white;
+  @apply my-16 md:my-24;
+  @apply scroll-mt-24 md:scroll-mt-36;
+}
+
+.container {
+  @apply mx-auto max-w-[1440px] overflow-x-hidden px-6 2xl:px-[90px];
+}
+
+.title {
+  @apply max-w-[600px];
+}
+
+.description {
+  @apply !mt-2 max-w-[600px] lg:!mt-6;
+}
+
+.gridContainer {
+  @apply grid gap-2 pt-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:gap-6;
+  grid-auto-rows: auto;
+}
+
+.speakerCard {
+  @apply flex flex-col items-start gap-4 rounded-xl border border-gray-200 bg-white;
+  @apply transition-all duration-300 ease-in-out;
+  @apply scroll-mt-24 md:scroll-mt-28;
+  height: fit-content;
+}
+
+.speakerCard[data-variant='with-bio'] {
+  @apply gap-0 pb-0;
+}
+
+.contentWrapper {
+  @apply flex w-full flex-row items-start gap-6 p-3;
+}
+
+.speakerCard[data-variant='with-bio'] .contentWrapper {
+  @apply pb-0;
+}
+
+.speakerImageWrapper {
+  @apply relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-gray-100;
+}
+
+.speakerImage {
+  @apply h-full w-full rounded-xl object-cover;
+}
+
+.speakerContent {
+  @apply flex min-h-24 flex-grow flex-col justify-between text-left;
+}
+
+.speakerRole {
+  @apply mt-1;
+}
+
+.speakerBio {
+  @apply overflow-hidden px-3 pb-3;
+}
+
+.speakerBio > p {
+  @apply my-2;
+}
+
+.speakerBio[data-is-open='false'] {
+  @apply opacity-0;
+  height: 0 !important;
+}
+
+.speakerBio[data-is-open='true'] {
+  @apply opacity-100;
+}
+
+.truncated {
+  @apply line-clamp-3;
+}
+
+.expandButton {
+  @apply flex w-full items-center justify-between;
+  @apply text-primary-dark;
+  @apply pt-4;
+  @apply cursor-pointer select-none;
+  @apply transition-colors duration-300;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.expandArrow {
+  @apply h-4 w-4 flex-shrink-0;
+  transition: transform 150ms ease-in-out;
+}
+
+.expanded .expandArrow {
+  @apply rotate-180 transform;
+}
+
+.bioContainer {
+  @apply w-full;
+}

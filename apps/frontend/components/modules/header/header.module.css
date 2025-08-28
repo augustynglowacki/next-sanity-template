@@ -1,0 +1,55 @@
+.header {
+  @apply sticky top-0 z-40 w-full bg-white;
+}
+
+.container {
+  @apply mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 mobile-xs:px-6 2xl:px-[90px];
+}
+
+.logoWrapper {
+  @apply flex items-center xl:flex-shrink-0 xl:flex-grow-0 xl:basis-[300px];
+}
+
+.logo {
+  @apply text-primary no-underline;
+}
+
+.logoText {
+  @apply flex flex-col font-sans text-xl font-semibold leading-none tracking-wide md:text-2xl;
+}
+
+.imageWrapper {
+  @apply relative inline-block h-12 lg:h-[72px];
+}
+
+.image {
+  @apply h-full w-full object-contain;
+}
+
+.nav {
+  @apply hidden items-center gap-1 xl:flex;
+}
+
+.navLink {
+  @apply select-none px-3 py-4 pt-[20px] font-sans text-base font-medium uppercase text-gray-700 transition-colors xl:hover:text-primary;
+}
+
+.mobileMenuButton {
+  @apply text-gray-700 xl:hidden;
+}
+
+.ctaWrapper {
+  @apply xl:flex xl:flex-shrink-0 xl:flex-grow-0 xl:basis-[300px] xl:justify-end;
+}
+
+.showDesktop {
+  @apply hidden xl:flex;
+}
+
+.hideDesktop {
+  @apply flex xl:hidden;
+}
+
+.figure {
+  @apply relative;
+}

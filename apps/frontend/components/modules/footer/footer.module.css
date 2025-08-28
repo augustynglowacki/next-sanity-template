@@ -1,0 +1,73 @@
+.footer {
+  @apply relative border-t bg-white py-8 lg:pb-10 lg:pt-0;
+}
+
+.container {
+  @apply mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-6 lg:flex-row lg:items-end 2xl:px-[90px];
+}
+
+.container[data-desktop-column='true'] {
+  @apply lg:!flex-col lg:!items-end;
+}
+
+.container[data-desktop-column='true'] .imageWrapper {
+  @apply lg:order-last lg:mt-2;
+}
+
+.imageWrapper {
+  @apply relative mb-6 mt-2 flex w-full max-w-[384px] gap-2 md:mb-0 md:mt-0;
+}
+
+.image {
+  @apply h-full w-full object-contain;
+}
+
+.rightColumn {
+  @apply flex flex-col items-center gap-6 lg:max-w-lg lg:items-end lg:pt-8;
+}
+
+.copyright {
+  @apply font-sans text-xs uppercase text-gray-500;
+}
+
+.nav {
+  @apply flex flex-col items-center gap-4 font-sans text-sm uppercase lg:flex-row;
+}
+
+.navLink {
+  @apply text-gray-500 lg:hover:text-primary;
+}
+
+.socialNav {
+  @apply flex items-center gap-4;
+}
+
+.socialLink {
+  @apply relative h-8 w-8 transition-colors;
+}
+
+.socialLink[data-platform='email'] {
+  @apply h-9 w-9;
+}
+
+.socialLink[data-platform='facebook'] svg path,
+.socialLink[data-platform='linkedin'] svg path {
+  @apply fill-primary-dark;
+}
+
+.socialLink[data-platform='email'] svg path {
+  @apply stroke-primary-dark;
+}
+
+.socialLink[data-platform='facebook']:hover svg path,
+.socialLink[data-platform='linkedin']:hover svg path {
+  @apply fill-primary-dark;
+}
+
+.socialLink[data-platform='email']:hover svg path {
+  @apply stroke-primary-dark;
+}
+
+.developedBy {
+  @apply -mx-3 -mb-2 -mt-4 cursor-pointer px-3 py-2 text-[10px] font-light text-gray-500 lg:hover:text-primary;
+}
